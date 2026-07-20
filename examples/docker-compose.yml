@@ -1,0 +1,7 @@
+# Minimal bus for local demos — no private hostnames
+services:
+  nats:
+    image: nats:2.10-alpine
+    ports:
+      - "4222:4222"
+    command: ["-js", "-m", "8222"]

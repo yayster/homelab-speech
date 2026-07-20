@@ -1,0 +1,29 @@
+# Example config — copy to config.yaml (gitignored)
+
+nats:
+  url: "nats://nats:4222"
+  subject: "speak.command"
+  queue: ""           # optional queue group
+  # user: ""
+  # password: ""
+
+tts:
+  default_engine: "xtts"   # xtts | piper | other
+  xtts:
+    base_url: "http://tts-host:5002"
+    timeout_seconds: 120
+  # piper:
+  #   command: "piper"
+  #   model_path: "/models/en_US-lessac-medium.onnx"
+
+qc:
+  enabled: true
+  whisper_model: "base"
+  max_repair_attempts: 2
+
+audio:
+  device: "default"        # aplay device or portaudio name
+  pre_synth: true          # synthesize before speak_at when payload includes it
+
+logging:
+  level: "INFO"

@@ -1,0 +1,16 @@
+[Unit]
+Description=Homelab speech service (NATS consumer)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=speech
+WorkingDirectory=/opt/homelab-speech/speech
+ExecStart=/opt/homelab-speech/speech/.venv/bin/python speech_service.py
+Restart=on-failure
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+[Unit]
+Description=Homelab announce publisher (LLM → NATS)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=announce
+WorkingDirectory=/opt/homelab-speech/announce
+ExecStart=/opt/homelab-speech/announce/.venv/bin/python -m announce_service
+Restart=on-failure
+RestartSec=5
+EnvironmentFile=-/etc/announce.env
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

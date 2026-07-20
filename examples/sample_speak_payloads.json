@@ -1,0 +1,11 @@
+[
+  {
+    "text": "Good afternoon. River House solar is producing two point one kilowatts.",
+    "voice": "default"
+  },
+  {
+    "text": "System check complete. All speech services are nominal.",
+    "voice": "default",
+    "speak_at": "2026-07-20T20:00:00+00:00"
+  }
+]
