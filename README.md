@@ -6,7 +6,7 @@ Operational speech stack for a homelab: publishers turn metrics into speakable t
 
 This repository is a **scrubbed, public** presentation of patterns used in private production trees. Defaults use placeholder hostnames so you can run against your own NATS / Ollama / TTS endpoints.
 
-> **Status:** Scaffold + release plan. Core modules are being copied and sanitized from private sources. See [`docs/PUBLIC_RELEASE_PLAN.md`](docs/PUBLIC_RELEASE_PLAN.md).
+> **Status:** Phase 1 done — `speech/` consumer imported and scrubbed. Phase 2 (`announce/`) next. See [`docs/PUBLIC_RELEASE_PLAN.md`](docs/PUBLIC_RELEASE_PLAN.md).
 
 ## Architecture (generic)
 

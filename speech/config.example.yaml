@@ -1,29 +1,70 @@
-# Example config — copy to config.yaml (gitignored)
+tts:
+  engine: xtts
+  xtts:
+    mode: remote
+    # Clone path (default when voice omitted or voice is default/clone/house)
+    url: "http://tts-host:5002/v1/tts_clone"
+    speaker_wav: "./voices/reference_speaker.wav"
+    language: "en"
+    sample_rate: 24000
+    timeout_sec: 60
+    # Optional overrides (defaults derived from url):
+    # named_tts_url: "http://tts-host:5002/v1/tts"
+    # speakers_url: "http://tts-host:5002/v1/speakers"
+    speakers_ttl_sec: 3600
+    # Named clone aliases → reference WAVs (not Coqui stock speakers).
+    clone_voices:
+      # optional alias → local reference WAV for /v1/tts_clone
+      # clone_b: "./voices/clone_b.wav"
+
+  piper:
+    model_path: "./models/en_US-lessac-medium.onnx"
+    sample_rate: 22050
+    length_scale: "1.25"
 
 nats:
-  url: "nats://nats:4222"
+  host: "127.0.0.1"
+  port: 4222
   subject: "speak.command"
-  queue: ""           # optional queue group
-  # user: ""
-  # password: ""
 
-tts:
-  default_engine: "xtts"   # xtts | piper | other
-  xtts:
-    base_url: "http://tts-host:5002"
-    timeout_seconds: 120
-  # piper:
-  #   command: "piper"
-  #   model_path: "/models/en_US-lessac-medium.onnx"
+piper:
+  model_path: "./models/en_US-lessac-medium.onnx"
+  sample_rate: 22050
+  length_scale: "1.25"
+
+audio:
+  device: "plughw:0,0"
+  # Amp wake: near-ultrasonic tone (not digital silence — zeros often never open the gate).
+  # 20 kHz @ 48 kHz sample rate is outside most adult hearing; hardware still sees energy.
+  warmup_sec: 1.0
+  warmup_mode: tone
+  warmup_freq_hz: 20000
+  warmup_sample_rate: 48000
+  warmup_amplitude: 0.4
+  # Playback loudness (was effectively 100% ALSA + full-scale PCM).
+  # UI: http://speech-host:8090/  — persists to volume_state.json
+  volume: 0.45
+  apply_alsa_volume: true
+  alsa_card: 0
+  alsa_controls: ["Master", "PCM", "Headphone", "Speaker"]
+  volume_state_file: volume_state.json
+  web_ui:
+    enabled: true
+    host: "0.0.0.0"
+    port: 8090
+
+service:
+  log_file: "./logs/speech-service.log"
+  # One JSON object per PA utterance (all sources: solar, grok, scout, …)
+  spoken_transcript_file: "./logs/pa-spoken.jsonl"
 
 qc:
   enabled: true
-  whisper_model: "base"
-  max_repair_attempts: 2
-
-audio:
-  device: "default"        # aplay device or portaudio name
-  pre_synth: true          # synthesize before speak_at when payload includes it
-
-logging:
-  level: "INFO"
+  model: "tiny.en"
+  # XTTS re-rolls when fidelity fails (hallucinations / invented filler).
+  max_attempts: 3
+  min_score: 0.72
+  min_coverage: 0.55
+  min_content_recall: 0.72
+  min_content_precision: 0.78
+  max_extra_content_words: 2

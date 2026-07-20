@@ -180,22 +180,16 @@ rg -n 'tailscale|RETIRED_INVERTER|POSTGRES_PASSWORD=[^c]' --glob '!**/.git/**' |
 ### Phase 0 — scaffold (done in this workspace)
 
 - [x] `~/homelab-speech/` layout + this plan  
-- [ ] LICENSE, root README, `.gitignore`  
-- [ ] Empty modules / example env files  
+- [x] LICENSE, root README, `.gitignore`  
+- [x] Empty modules / example env files  
 
-### Phase 1 — import speech consumer
+### Phase 1 — import speech consumer ✅
 
-```bash
-# concept only — scrub while copying
-rsync -a ~/announce-service/t430-speech/ ~/homelab-speech/speech/ \
-  --exclude='.pytest_cache' --exclude='__pycache__' --exclude='config.yaml'
-# then: rename config.yaml → config.example.yaml and sanitize
-```
-
-Manual edits:
-
-- Defaults in `speech_service.py` / config: generic NATS URL, subjects
-- Docs: `docs/speak-voices.md` → generic voice IDs only
+- [x] Copied + scrubbed from `~/announce-service/t430-speech/`  
+- [x] Generic defaults (`127.0.0.1` NATS, `tts-host`, relative paths)  
+- [x] Fictional site labels (“River House”) in address/QC paths  
+- [x] `python -m unittest test_qc_repair.py` — 14 tests OK  
+- [x] No production IPs/paths in tree (synthetic Whisper garble fixtures only)
 
 ### Phase 2 — import announce publisher
 

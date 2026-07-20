@@ -1,0 +1,5 @@
+# Optional — install via scripts/install-xtts.sh (includes CPU torch wheels).
+transformers>=4.46,<5
+coqui-tts>=0.24.0,<0.28
+torch<2.9
+torchaudio<2.9
