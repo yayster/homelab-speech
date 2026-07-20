@@ -1,0 +1,1 @@
+"""Quarterly solar announcement service for the Yayster homelab."""

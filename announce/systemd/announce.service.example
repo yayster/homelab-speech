@@ -1,17 +1,24 @@
 [Unit]
-Description=Homelab announce publisher (LLM → NATS)
+Description=Quarterly solar announcement service
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=simple
 User=announce
+Group=root
 WorkingDirectory=/opt/homelab-speech/announce
+EnvironmentFile=-/etc/announce.env
 ExecStart=/opt/homelab-speech/announce/.venv/bin/python -m announce_service
 Restart=on-failure
-RestartSec=5
-EnvironmentFile=-/etc/announce.env
-Environment=PYTHONUNBUFFERED=1
+RestartSec=15
+TimeoutStopSec=30
+KillSignal=SIGTERM
+
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/announce-service
 
 [Install]
 WantedBy=multi-user.target

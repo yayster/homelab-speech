@@ -191,15 +191,13 @@ rg -n 'tailscale|RETIRED_INVERTER|POSTGRES_PASSWORD=[^c]' --glob '!**/.git/**' |
 - [x] `python -m unittest test_qc_repair.py` — 14 tests OK  
 - [x] No production IPs/paths in tree (synthetic Whisper garble fixtures only)
 
-### Phase 2 — import announce publisher
+### Phase 2 — import announce publisher ✅
 
-```bash
-rsync -a ~/announce-service/announce_service/ ~/homelab-speech/announce/announce_service/ \
-  --exclude='__pycache__'
-# sanitize site_voice.py, inverters.py (stub or remove), .env.example, README
-```
-
-Prefer **stubbing** `inverters.py` to a fake metrics provider so the demo runs without solar hardware.
+- [x] Copied + scrubbed `announce_service/` package  
+- [x] Fictional River House site voice; generic llm-primary/fallback hosts  
+- [x] `.env.example`, README, schema, systemd example  
+- [x] Unit tests (pytest) — routing, validate, site voice, inverters  
+- [x] Scrub scan clean of production IPs / real address
 
 ### Phase 3 — cherry-pick from Forgejo `t430/t430` (optional)
 
